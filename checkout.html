@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout | Bridget Sandals</title>
+  
+
+<link rel="stylesheet" href="css/checkout.css">
+</head>
+<body>
+  <main class="wrap">
+    <a class="back" href="catalogue.html">← Back to Our Catalogue</a>
+    <select id="language" class="language-switcher" aria-label="Select language"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="it">Italiano</option></select>
+    <section class="checkout-card" id="checkoutCard">
+      <h1>Checkout</h1>
+      <p class="subtitle">Review your selected items and complete your order details.</p>
+      <label class="currency-row">Currency
+        <select id="currency"><option value="USD">USD</option><option value="JMD">JMD</option></select>
+      </label>
+      <div id="checkoutItems"></div>
+      <div class="total-row"><span>Total</span><span id="checkoutTotal">USD$0</span></div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="customerName">Customer Name</label>
+          <input id="customerName" type="text" placeholder="Enter your full name" required />
+        </div>
+        <div class="field">
+          <label for="customerEmail">Email Address</label>
+          <input id="customerEmail" type="email" placeholder="example@email.com" required />
+        </div>
+        <div class="field">
+          <label for="customerPhone">Phone Number</label>
+          <input id="customerPhone" type="tel" placeholder="876-123-4567" required />
+        </div>
+        <div class="field">
+          <label for="deliveryMode">Mode of Delivery</label>
+          <select id="deliveryMode" required>
+            <option value="In-store pickup">In-store pickup</option>
+            <option value="Delivery to address">Delivery to address</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="paymentMode">Payment Method</label>
+          <select id="paymentMode" required>
+            <option value="Credit Card">Credit Card</option>
+            <option value="Debit Card">Debit Card</option>
+            <option value="PayPal">PayPal</option>
+          </select>
+          <div class="hint">This records the selected payment method. Connect a payment processor when ready.</div>
+        </div>
+        <div class="field full address-box" id="addressBox">
+          <label for="deliveryAddress">Delivery Address</label>
+          <textarea id="deliveryAddress" rows="3" placeholder="Enter delivery address"></textarea>
+        </div>
+      </div>
+
+      <div class="error" id="errorBox"></div>
+      <div class="actions">
+        <a class="button secondary" href="catalogue.html">Continue Shopping</a>
+        <button class="button" id="placeOrderBtn" type="button">Place Order</button>
+      </div>
+    </section>
+
+    <section class="receipt-card" id="receiptCard">
+      <div class="receipt-top">
+        <div class="company">Bridget Sandals</div>
+        <div class="receipt-meta" id="receiptMeta"></div>
+      </div>
+      <h2>Order Receipt</h2>
+      <div class="receipt-details" id="receiptDetails"></div>
+      <div id="receiptItems"></div>
+      <div class="total-row"><span>Total Paid / Due</span><span id="receiptTotal">USD$0</span></div>
+      <div class="thank-you">Thank You For Shopping With Us</div>
+      <div class="actions no-print">
+        <button class="button secondary" type="button" onclick="window.print()">Print Receipt</button>
+        <a class="button" href="catalogue.html">Back to Our Catalogue</a>
+      </div>
+    </section>
+  </main>
+  
+
+<script src="js/checkout.js"></script>
+</body>
+</html>
